@@ -174,7 +174,7 @@ $$\text{TDCRI} = 0.25 \cdot \text{MDCI} + 0.20 \cdot \text{ASS} + 0.20 \cdot \te
 
 where:
 - $\text{MDCI}$: Multi-Dimensional Criticality Index ($\beta_1=0.25$ structural, $\beta_2=0.25$ operational, $\beta_3=0.25$ monitoring, $\beta_4=0.25$ recovery complexity).
-- $\text{ASS}$: Attack Susceptibility Score (5 factors: monitoring $\gamma_1=0.25$, exposure $\gamma_2=0.20$, cyber accessibility $\gamma_3=0.20$, sensor importance $\gamma_4=0.20$, zone vulnerability $\gamma_5=0.15$).
+- $\text{ASS}$: Attack Susceptibility Score (5 factors: accessibility $\gamma_1=0.25$, control capability $\gamma_2=0.20$, protocol vulnerability $\gamma_3=0.20$, detection difficulty $\gamma_4=0.20$, and physical isolation $\gamma_5=0.15$). Factor scores are assigned using asset-type-based heuristic mappings in the implementation.
 - $\text{ARS}$: Asset Resilience Score ($v_1=0.30$ redundancy, $v_2=0.25$ recovery time, $v_3=0.25$ alternative paths, $v_4=0.20$ operational flexibility).
 - $\text{ISS}$: Hydraulic Impact Severity Score from WNTR simulated pressure deficits.
 - $\text{CRI}$: Cascading Reach Index from topological shortest-path propagation.
