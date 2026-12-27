@@ -216,9 +216,14 @@ where:
 
 Under municipal capital budget constraints, Targeted Physical Protection Investment (TPPI) is formulated as a 0/1 knapsack optimization:
 
-$$\max \sum_{i=1}^n \text{TPPI}_i x_i \quad \text{subject to} \quad \sum_{i=1}^n \text{Cost}_i x_i \le B, \quad x_i \in \{0, 1\}
+$$
+\max \sum_{i=1}^{n} V_i x_i
+\quad \text{subject to} \quad
+\sum_{i=1}^{n} C_i x_i \leq B,
+\quad x_i \in \{0,1\}
+$$
 
-where $\text{TPPI}_i = \frac{\text{TDCRI}_i \cdot \text{Benefit}_i \cdot TS}{\text{Cost}_i}$. Ties among components with identical priority densities (e.g. sensor junctions with identical \$40k cost and nominal base demand) are resolved deterministically (density $\to$ absolute value $\to$ asset ID).
+where $V_i = \text{TDCRI}_i \cdot \text{Benefit}_i \cdot TS$ is the protection value of asset $i$, and $C_i$ is its unit protection cost. The objective maximizes total protection value under the available budget. The priority density $V_i/C_i$ is used to order assets and identify deterministic tie preferences, but is not the optimization objective. Asset-specific unit costs and protection benefits are assigned according to the documented component table. The Pyomo/HiGHS solution is independently cross-checked using an integer dynamic-programming implementation.
 
 #### Multi-Budget Allocation Portfolios ($200k, $500k, $1,000k):
 
