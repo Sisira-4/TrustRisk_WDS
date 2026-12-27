@@ -82,8 +82,8 @@ trust:
     action_threshold: 0.70
   ati_bands:
     # Action Triage Index operational bands (selected on dataset04 validation folds via experiments/run_triage_cv.py)
-    action_threshold: 0.85   # TS >= 0.85: Action tier (automated SCADA interlock)
-    review_threshold: 0.50   # 0.50 <= TS < 0.85: Review tier (asynchronous analyst review)
+    action_threshold: 0.70   # TS >= 0.70: Action tier
+    review_threshold: 0.50   # 0.50 <= TS < 0.70: Review tier
     monitor_threshold: 0.0   # TS < 0.50: Monitor tier (low trust / noise suppression)
   hrs:
     rolling_window_hours: 168 # 1 week rolling historical precision
