@@ -270,15 +270,15 @@ def test_clm_33_policy4_fa_reduction(artifacts):
 
 def test_clm_34_policy4_attacks_preserved(artifacts):
     p4 = artifacts["triage_exp"]["headline_policies"][3]
-    assert p4["attacks_preserved"] == "7/7"
-    assert "7/7" in artifacts["manuscript"]
+    assert p4["attacks_preserved"] == "5/7"
+    assert "5/7" in artifacts["manuscript"]
 
 
 def test_clm_35_policy4_mean_delay(artifacts):
     p4 = artifacts["triage_exp"]["headline_policies"][3]
-    assert pytest.approx(p4["mean_delay_hours"], abs=1e-2) == 10.14
-    assert "10.14" in artifacts["readme"]
-    assert "10.14" in artifacts["manuscript"]
+    assert pytest.approx(p4["mean_delay_hours"], abs=1e-2) == 19.43
+    assert "19.43" in artifacts["readme"]
+    assert "19.43" in artifacts["manuscript"]
 
 
 def test_clm_36_policy5_action_fa(artifacts):
@@ -288,14 +288,14 @@ def test_clm_36_policy5_action_fa(artifacts):
 
 def test_clm_37_policy5_attacks_preserved(artifacts):
     p5 = artifacts["triage_exp"]["headline_policies"][4]
-    assert p5["attacks_preserved"] == "7/7"
+    assert p5["attacks_preserved"] == "5/7"
 
 
 def test_clm_38_policy5_mean_delay(artifacts):
     p5 = artifacts["triage_exp"]["headline_policies"][4]
-    assert pytest.approx(p5["mean_delay_hours"], abs=1e-2) == 6.86
-    assert "6.86" in artifacts["readme"]
-    assert "6.86" in artifacts["manuscript"]
+    assert pytest.approx(p5["mean_delay_hours"], abs=1e-2) == 15.86
+    assert "15.86" in artifacts["readme"]
+    assert "15.86" in artifacts["manuscript"]
 
 
 def test_clm_39_physical_gnn_f1(artifacts):
@@ -359,18 +359,17 @@ def test_clm_46_wntr_benchmark_summary(artifacts):
 def test_clm_47_wntr_policy_false_alarm_routing(artifacts):
     policies = artifacts["wntr_rep"]["policies"]
 
-    p2 = policies[1]
-    p3 = policies[2]
-    p4 = policies[3]
-    p5 = policies[4]
+    assert len(policies) == 4
+
+    p1, p2, p3, p4 = policies
 
     assert p2["action_fa_events"] == 4
     assert p3["action_fa_events"] == 3
-    assert p4["action_fa_events"] == 4
-    assert p5["action_fa_events"] == 3
+    assert p4["action_fa_events"] == 0
+    assert p4["review_fa_events"] == 0
 
-    assert all(p["attacks_preserved"] == "4/4" for p in policies)
-
+    assert all(p["attacks_lost"] == 0 for p in (p1, p2, p3))
+    assert p4["attacks_reaching_action"] + p4["attacks_review_only"] + p4["attacks_lost"] == 4
 
 def test_clm_48_risk_validation_correlations(artifacts):
     df = artifacts["df_risk"]

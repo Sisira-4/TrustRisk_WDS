@@ -1,0 +1,5 @@
+Signal,AUROC,CI_lower,CI_upper,Partial_rho_given_PCS,Partial_p_value,N_alarm_hours
+PCS,0.7723,0.6618,0.8607,,,245
+UQS,0.6403,0.5605,0.7179,0.0478,0.456,245
+ERS,0.7293,0.646,0.8216,0.1473,0.021,245
+ACS,0.7502,0.6143,0.8531,0.3997,0.0,245

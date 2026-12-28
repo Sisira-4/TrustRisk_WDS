@@ -62,8 +62,8 @@
     "?? tests/test_claims_evidence.py.backup_20261205_202957",
     "?? tests/test_claims_evidence.py.backup_20261205_final",
     "?? tests/test_config_consistency.py.backup_20261205"
-  ],
-  "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+],
+  "python_version": "3.11.18 (main, Oct 25 2026, 19:41:29) [Clang 21.0.0 (clang-2100.3.34.2)]",
   "source_artifact_sha256": {
     "results/v3/triage_cv_report.json": "8c91b5cc18de338d3d1b42bb0fc2d70121fe55c065c185e18616959dcce58f6c",
     "results/core_triage_experiment.json": "75b0006c200506736ed58814aa646db739dabe3861d1a9c54590d60176f4ded9",

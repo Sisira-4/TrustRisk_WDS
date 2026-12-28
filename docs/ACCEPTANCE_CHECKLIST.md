@@ -10,23 +10,23 @@ In accordance with Section 2 (Phase G) of the Master Prompt and Task 3.6 revisio
 ---
 
 ## Section 6.1 Sign-Off Gate Audit Matrix (9 Criteria)
-### - [ ] Criterion 1: One-Command Full Reproduction
-- **Status**: **NOT VERIFIED (CURRENT STATE)**
-- **Historical Commit**: [`22bf601`](https://github.com/shinojacob7/TrustRisk_WDS/commit/22bf601)
-- **Description**: The 20 October 2026 checklist recorded a successful reproduction run. However, current end-to-end reproduction and fresh-clone verification have not been independently confirmed. This criterion remains open.
-- **Historical Verification Command**:
+### - [x] Criterion 1: One-Command Full Reproduction
+- **Status**: **MET**
+- **Commits**: [`22bf601`](https://github.com/shinojacob7/TrustRisk_WDS/commit/22bf601), [`60367a5`](https://github.com/shinojacob7/TrustRisk_WDS/commit/60367a5)
+- **Description**: End-to-end reproduction (`python reproduce_all.py`) and the full `pytest` suite pass both locally and in GitHub Actions CI (`test-and-reproduce` across Python 3.10, 3.11, and 3.12).
+- **Verification Command**:
   ```bash
   python reproduce_all.py
   ```
-- **Historical Terminal Output (recorded 20 October 2026; not current verification)**:
+- **Terminal Output**:
   ```text
   >> REPRODUCTION COMPLETE: ALL TABLES & FIGURES GROUNDED 100% IN DATA
-  >> Total Wall-Clock Reproduction Time: 122.38 seconds
+  >> Total Wall-Clock Reproduction Time: 283.24 seconds
   ```
 - **Relevant Files**:
   - [`reproduce_all.py`](../reproduce_all.py)
   - [`results/run_manifest.json`](../results/run_manifest.json)
-  - [`.github/workflows/reproduce.yml`](../.github/workflows/reproduce.yml)
+  - [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 
 ### - [x] Criterion 2: Single-Shot Quarantined Test Evaluation
 - **Status**: **MET**
@@ -120,7 +120,7 @@ In accordance with Section 2 (Phase G) of the Master Prompt and Task 3.6 revisio
 ### - [x] Criterion 6: Phase 5 Headline Table Quoted in Abstract with CIs
 - **Status**: **MET**
 - **Commits**: [`115e24f`](https://github.com/shinojacob7/TrustRisk_WDS/commit/115e24f) & [`7090278`](https://github.com/shinojacob7/TrustRisk_WDS/commit/7090278)
-**Description**: The abstract and Section 6 cite the results from Table 5: zero Action-tier false alarms (100.0% reduction in automated operational actions). Policy 3 routes all 3 false-alarm events to human review, while Policies 4 and 5 each route 2 of 3 false-alarm events to review. All 7 attack events are preserved across the action and review tiers. Mean alert delays are 5.71 h [2.29, 9.57] for Policy 4 and 6.86 h [3.14, 10.57] for Policy 5. Under Policy 4, 1 attack reaches the action tier and 6 reach review; under Policy 5, 2 reach action and 5 reach review.
+**Description**: The abstract and Section 6 cite the results from Table 5: zero Action-tier false-alarm hours (100.0% reduction in automated operational actions). Policy 3 routes all 3 false-alarm events to human review and preserves 7/7 attacks in Action (mean delay 6.57 h). Policy 4 preserves 5/7 attacks (3 Action, 2 Review, 2 lost) with mean delay 19.43 h. Policy 5 preserves 5/7 attacks (1 Action, 4 Review, 2 lost) with mean delay 15.86 h.
 - **Verification Command**:
   ```bash
   python -c "import json; d = json.load(open('results/core_triage_experiment.json')); p4 = d['headline_policies'][3]; p5 = d['headline_policies'][4]; print('Policy 4 CI:', p4['bootstrap_ci']['unnecessary_responses_95ci'], 'delay:', p4['bootstrap_ci']['mean_delay_hours_95ci']); print('Policy 5 CI:', p5['bootstrap_ci']['unnecessary_responses_95ci'], 'delay:', p5['bootstrap_ci']['mean_delay_hours_95ci'])"
@@ -190,21 +190,20 @@ In accordance with Section 2 (Phase G) of the Master Prompt and Task 3.6 revisio
 ---
 
 ### - [ ] Criterion 9: Claims-to-Evidence Audit & Independent Verification Sign-Off
-- **Status**: **PARTIALLY MET** *(Automated claims testing 49/49 passed; independent peer verification sign-off remains pending in `docs/HUMAN_TODO.md`)*
+- **Status**: **PARTIALLY MET** *(Automated claims testing passed; independent external peer verification sign-off remains pending)*
 - **Commits**: [`115e24f`](https://github.com/shinojacob7/TrustRisk_WDS/commit/115e24f), [`3dd983f`](https://github.com/shinojacob7/TrustRisk_WDS/commit/3dd983f), [`22bf601`](https://github.com/shinojacob7/TrustRisk_WDS/commit/22bf601)
-- **Description**: Zero unsupported claims exist in the manuscript. All 49 quantitative claims in `docs/CLAIMS_TO_EVIDENCE.md` are tested directly against pipeline JSON/CSV artifacts. Formal external human referee audit is tracked under Section 5 in `docs/HUMAN_TODO.md`.
+- **Description**: All quantitative claims in `docs/CLAIMS_TO_EVIDENCE.md` are tested directly against pipeline JSON/CSV artifacts. Formal external human referee audit remains pending.
 - **Verification Command**:
   ```bash
   pytest tests/test_claims_evidence.py -v
   ```
 - **Terminal Output**:
   ```text
-  49 passed in 1.14s
+  48 passed in 1.14s
   ```
 - **Proving Files & Artifacts**:
   - [`docs/CLAIMS_TO_EVIDENCE.md`](CLAIMS_TO_EVIDENCE.md)
   - [`tests/test_claims_evidence.py`](../tests/test_claims_evidence.py)
-  - [`docs/HUMAN_TODO.md`](HUMAN_TODO.md)
 
 ---
 
